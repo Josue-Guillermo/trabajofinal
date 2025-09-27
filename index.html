@@ -1,0 +1,972 @@
+<!DOCTYPE html> 
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>EcoMarket - Productos Naturales, Experiencia Única</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    #carrito {
+      position: fixed;
+      top: 0;
+      right: -420px;
+      width: 380px;
+      height: 100%;
+      background: #fff;
+      box-shadow: -3px 0 12px rgba(0,0,0,0.25);
+      transition: right 0.28s;
+      padding: 18px;
+      z-index: 1050;
+      overflow-y: auto;
+    }
+    #carrito.active { right: 0; }
+
+    .cart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+
+    .cart-close {
+      border: none;
+      background: transparent;
+      font-size: 1.5rem;
+      font-weight: bold;
+      cursor: pointer;
+      color: #333;
+    }
+
+    .product-img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      display:block;
+    }
+
+    .qty-control {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      overflow: hidden;
+      user-select: none;
+    }
+    .qty-control button {
+      border: none;
+      padding: 6px 10px;
+      background: transparent;
+      cursor: pointer;
+    }
+    .qty-control .qty-value {
+      min-width: 36px;
+      text-align: center;
+      padding: 6px 4px;
+      font-weight: 600;
+      background: #fff;
+    }
+
+    .cart-qty-btn { padding: 0 8px; }
+
+    @media (max-width: 576px) {
+      #carrito { width: 100%; right: -100%; }
+      #carrito.active { right: 0; }
+    }
+  </style>
+</head>
+<body class="bg-light">
+
+  <!-- Header -->
+  <header class="bg-success text-white py-4">
+    <div class="container d-flex align-items-center justify-content-between flex-wrap gap-3">
+      <div class="d-flex align-items-center gap-3 flex-wrap">
+        <div>
+          <h1 class="h3 mb-0">🍃 EcoMarket</h1>
+          <small>Ofrecemos Productos Orgánicos de Alta Calidad, Desde Frutas y Verduras Frescas Hasta Granos y Legumbres</small>
+        </div>
+        <!-- Barra de búsqueda -->
+        <form class="d-flex ms-3">
+          <input id="searchBar" class="form-control" type="search" placeholder="Buscar producto..." aria-label="Buscar">
+        </form>
+      </div>
+      <div>
+        <button id="btnCarrito" class="btn btn-light fw-bold">🛒 Ver Carrito (<span id="badge-count">0</span>)</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Nav -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+    <div class="container">
+      <a class="navbar-brand text-success fw-bold" href="#">EcoMarket</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#frutas">Frutas</a></li>
+          <li class="nav-item"><a class="nav-link" href="#verduras">Verduras</a></li>
+          <li class="nav-item"><a class="nav-link" href="#granos">Granos</a></li>
+          <li class="nav-item"><a class="nav-link" href="#legumbres">Legumbres</a></li>
+          <li class="nav-item"><a class="nav-link" href="#quienes">Quiénes Somos</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main -->
+  <main class="container my-5">
+
+    <!-- FRUTAS -->
+    <section id="frutas" class="mb-5">
+      <h2 class="text-success mb-4">🍎 Frutas</h2>
+      <div class="row g-4">
+        <!-- Producto: Manzana -->
+        <div class="col-sm-6 col-md-3 product-card">
+          <div class="card shadow-sm h-100">
+            <img src="https://images.unsplash.com/photo-1567306226416-28f0efdc88ce?q=80&w=600&auto=format&fit=crop" alt="Manzana" class="card-img-top product-img">
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">Manzana</h5>
+              <p class="card-text small text-muted">Fresca y jugosa, ideal para ensaladas o postres.</p>
+              <p class="card-text mb-2">S/ 3.50 x kg</p>
+              <div class="mt-auto d-flex justify-content-between align-items-center">
+                <div class="qty-control" data-product-id="manzana">
+                  <button class="qty-decrease">−</button>
+                  <div class="qty-value">1</div>
+                  <button class="qty-increase">+</button>
+                </div>
+                <button class="btn btn-success add-to-cart" data-id="manzana" data-name="Manzana" data-price="3.5">Añadir</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Productos -->
+        <div class="col-sm-6 col-md-3 product-card">
+          <div class="card shadow-sm h-100">
+            <img src="https://5aldia.cl/wp-content/uploads/2018/03/platano.jpg" alt="Plátano" class="card-img-top product-img">
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">Plátano</h5>
+              <p class="card-text small text-muted">Dulce y nutritivo, perfecto para energía rápida.</p>
+              <p class="card-text mb-2">S/ 2.00 x kg</p>
+              <div class="mt-auto d-flex justify-content-between align-items-center">
+                <div class="qty-control" data-product-id="platano">
+                  <button class="qty-decrease">−</button>
+                  <div class="qty-value">1</div>
+                  <button class="qty-increase">+</button>
+                </div>
+                <button class="btn btn-success add-to-cart" data-id="platano" data-name="Plátano" data-price="2.0">Añadir</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-sm-6 col-md-3 product-card">
+          <div class="card shadow-sm h-100">
+            <img src="https://frukana.com/wp-content/uploads/2021/09/mango-flickr.jpg" alt="Mango" class="card-img-top product-img">
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">Mango</h5>
+              <p class="card-text small text-muted">Sabor exótico y una pulpa suave. Una fuente de dulzura natural y energía.</p>
+              <p class="card-text mb-2">S/ 4.00 x kg</p>
+              <div class="mt-auto d-flex justify-content-between align-items-center">
+                <div class="qty-control" data-product-id="mango">
+                  <button class="qty-decrease">−</button>
+                  <div class="qty-value">1</div>
+                  <button class="qty-increase">+</button>
+                </div>
+                <button class="btn btn-success add-to-cart" data-id="mango" data-name="Mango" data-price="4.0">Añadir</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-md-3 product-card">
+          <div class="card shadow-sm h-100">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTGBxrPbhZGGQELNwRUVPG7UBikeIoYjZrxfg&s" alt="Fresa" class="card-img-top product-img">
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">Fresa</h5>
+              <p class="card-text small text-muted">Con un sabor que combina lo dulce y lo ácido. Perfecta para un toque de frescura en cualquier postre.</p>
+              <p class="card-text mb-2">S/ 8.00 x kg</p>
+              <div class="mt-auto d-flex justify-content-between align-items-center">
+                <div class="qty-control" data-product-id="fresa">
+                  <button class="qty-decrease">−</button>
+                  <div class="qty-value">1</div>
+                  <button class="qty-increase">+</button>
+                </div>
+                <button class="btn btn-success add-to-cart" data-id="fresa" data-name="Fresa" data-price="8.0">Añadir</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-md-3 product-card">
+          <div class="card shadow-sm h-100">
+            <img src="https://mercafreshperu.com/wp-content/uploads/2024/02/durazno.webp" alt="Durazno" class="card-img-top product-img">
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">Durazno</h5>
+              <p class="card-text small text-muted">Dulce y jugoso con un aroma inconfundible. Su piel aterciopelada y su sabor refrescante son perfectos para un momento de placer natural.</p>
+              <p class="card-text mb-2">S/ 9.00 x kg</p>
+              <div class="mt-auto d-flex justify-content-between align-items-center">
+                <div class="qty-control" data-product-id="durazno">
+                  <button class="qty-decrease">−</button>
+                  <div class="qty-value">1</div>
+                  <button class="qty-increase">+</button>
+                </div>
+                <button class="btn btn-success add-to-cart" data-id="durazno" data-name="Durazno" data-price="9.0">Añadir</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-md-3 product-card">
+          <div class="card shadow-sm h-100">
+            <img src="https://www.industriaalimentaria.org/public/uploads/images/mandarina%20revista.jpg" alt="Mandarina" class="card-img-top product-img">
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">Mandarina</h5>
+              <p class="card-text small text-muted">Pequeña y fácil de pelar, esta fruta cítrica ofrece un estallido de sabor dulce y jugoso que refresca al instante.</p>
+              <p class="card-text mb-2">S/ 4.00 x kg</p>
+              <div class="mt-auto d-flex justify-content-between align-items-center">
+                <div class="qty-control" data-product-id="mandarina">
+                  <button class="qty-decrease">−</button>
+                  <div class="qty-value">1</div>
+                  <button class="qty-increase">+</button>
+                </div>
+                <button class="btn btn-success add-to-cart" data-id="mandarina" data-name="Mandarina" data-price="4.0">Añadir</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-md-3 product-card">
+          <div class="card shadow-sm h-100">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSRQbg8nr03PKdPdJKS1GJoaO9zzQ_ekt2y1Q&s" alt="Naranja" class="card-img-top product-img">
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">Naranja</h5>
+              <p class="card-text small text-muted">Un estallido de sol en tus manos. Jugosa, dulce y refrescante, la favorita de los cítricos para un impulso de energía y sabor.</p>
+              <p class="card-text mb-2">S/ 5.00 x kg</p>
+              <div class="mt-auto d-flex justify-content-between align-items-center">
+                <div class="qty-control" data-product-id="naranja">
+                  <button class="qty-decrease">−</button>
+                  <div class="qty-value">1</div>
+                  <button class="qty-increase">+</button>
+                </div>
+                <button class="btn btn-success add-to-cart" data-id="naranja" data-name="Naranja" data-price="5.0">Añadir</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-md-3 product-card">
+          <div class="card shadow-sm h-100">
+            <img src="https://www.dreamfoodscaribe.com/wp-content/uploads/2024/07/papaya.webp" alt="Papaya" class="card-img-top product-img">
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">Papaya</h5>
+              <p class="card-text small text-muted">Un tesoro tropical con un interior anaranjado, suave y meloso. Perfecta para un desayuno saludable o un batido refrescante.</p>
+              <p class="card-text mb-2">S/ 2.50 x kg</p>
+              <div class="mt-auto d-flex justify-content-between align-items-center">
+                <div class="qty-control" data-product-id="papaya">
+                  <button class="qty-decrease">−</button>
+                  <div class="qty-value">1</div>
+                  <button class="qty-increase">+</button>
+                </div>
+                <button class="btn btn-success add-to-cart" data-id="papaya" data-name="Papaya" data-price="2.5">Añadir</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VERDURAS -->
+    <section id="verduras" class="mb-5">
+      <h2 class="text-success mb-4">🥦 Verduras</h2>
+      <div class="row g-4">
+        <div class="col-sm-6 col-md-3 product-card">
+          <div class="card shadow-sm h-100">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRir7BSqJv7IZ24_O6WO-0Eh1jqHCEezmht_w&s" alt="Brócoli" class="card-img-top product-img">
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">Brócoli</h5>
+              <p class="card-text small text-muted">Alto en fibra y vitaminas, ideal para la salud.</p>
+              <p class="card-text mb-2">S/ 4.00 x kg</p>
+              <div class="mt-auto d-flex justify-content-between align-items-center">
+                <div class="qty-control" data-product-id="brocoli">
+                  <button class="qty-decrease">−</button>
+                  <div class="qty-value">1</div>
+                  <button class="qty-increase">+</button>
+                </div>
+                <button class="btn btn-success add-to-cart" data-id="brocoli" data-name="Brócoli" data-price="4.0">Añadir</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-md-3 product-card">
+          <div class="card shadow-sm h-100">
+            <img src="https://5aldia.cl/wp-content/uploads/2018/03/zanahoria.jpg" alt="Zanahoria" class="card-img-top product-img">
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">Zanahoria</h5>
+              <p class="card-text small text-muted">La joya anaranjada que te ayuda a ver mejor, dulce y crujiente en cada bocado.</p>
+              <p class="card-text mb-2">S/ 5.50 x kg</p>
+              <div class="mt-auto d-flex justify-content-between align-items-center">
+                <div class="qty-control" data-product-id="zanahoria">
+                  <button class="qty-decrease">−</button>
+                  <div class="qty-value">1</div>
+                  <button class="qty-increase">+</button>
+                </div>
+                <button class="btn btn-success add-to-cart" data-id="zanahoria" data-name="Zanahoria" data-price="5.5">Añadir</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-md-3 product-card">
+          <div class="card shadow-sm h-100">
+            <img src="https://5aldia.cl/wp-content/uploads/2018/03/espinaca.jpg" alt="Espinaca" class="card-img-top product-img">
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">Espinaca</h5>
+              <p class="card-text small text-muted">La hoja superpoderosa que le dio la fuerza a Popeye. ¡Un tesoro verde para tu salud!</p>
+              <p class="card-text mb-2">S/ 5.00 x kg</p>
+              <div class="mt-auto d-flex justify-content-between align-items-center">
+                <div class="qty-control" data-product-id="espinaca">
+                  <button class="qty-decrease">−</button>
+                  <div class="qty-value">1</div>
+                  <button class="qty-increase">+</button>
+                </div>
+                <button class="btn btn-success add-to-cart" data-id="espinaca" data-name="Espinaca" data-price="5.0">Añadir</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-md-3 product-card">
+          <div class="card shadow-sm h-100">
+            <img src="https://www.gastronomiaycia.com/wp-content/uploads/2010/06/pimiento_morron.jpg" alt="Pimiento morron" class="card-img-top product-img">
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">Pimiento morron</h5>
+              <p class="card-text small text-muted">Una campana de colores vibrantes que añade un toque dulce o picante a cualquier comida.</p>
+              <p class="card-text mb-2">S/ 3.00 x kg</p>
+              <div class="mt-auto d-flex justify-content-between align-items-center">
+                <div class="qty-control" data-product-id="pimiento morron">
+                  <button class="qty-decrease">−</button>
+                  <div class="qty-value">1</div>
+                  <button class="qty-increase">+</button>
+                </div>
+                <button class="btn btn-success add-to-cart" data-id="pimiento morron" data-name="Pimiento morron" data-price="3.0">Añadir</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-md-3 product-card">
+          <div class="card shadow-sm h-100">
+            <img src="https://res.cloudinary.com/freshis/image/upload/v1629562715/Tomate_rama2_aa1fb01ca1.png" alt="Tomate" class="card-img-top product-img">
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">Tomate</h5>
+              <p class="card-text small text-muted">El camaleón de la cocina: aunque es una fruta, se viste de rojo y se usa como verdura en mil recetas.</p>
+              <p class="card-text mb-2">S/ 6.00 x kg</p>
+              <div class="mt-auto d-flex justify-content-between align-items-center">
+                <div class="qty-control" data-product-id="tomate">
+                  <button class="qty-decrease">−</button>
+                  <div class="qty-value">1</div>
+                  <button class="qty-increase">+</button>
+                </div>
+                <button class="btn btn-success add-to-cart" data-id="tomate" data-name="Tomate" data-price="6.0">Añadir</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-md-3 product-card">
+          <div class="card shadow-sm h-100">
+            <img src="https://www.fructusterrum.com/wp-content/uploads/2020/07/cebolla-roja-1.jpg" alt="Cebolla" class="card-img-top product-img">
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">Cebolla</h5>
+              <p class="card-text small text-muted">La reina de los sabores que te hará llorar... ¡pero de emoción por lo delicioso que es!</p>
+              <p class="card-text mb-2">S/ 4.00 x kg</p>
+              <div class="mt-auto d-flex justify-content-between align-items-center">
+                <div class="qty-control" data-product-id="cebolla">
+                  <button class="qty-decrease">−</button>
+                  <div class="qty-value">1</div>
+                  <button class="qty-increase">+</button>
+                </div>
+                <button class="btn btn-success add-to-cart" data-id="cebolla" data-name="Cebolla" data-price="4.0">Añadir</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-md-3 product-card">
+          <div class="card shadow-sm h-100">
+            <img src="https://mercafreshperu.com/wp-content/uploads/2024/02/Pepino-Grande.webp" alt="Pepino" class="card-img-top product-img">
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">Pepino</h5>
+              <p class="card-text small text-muted">El refrescante verde de las ensaladas, perfecto para un día caluroso o para mimar tu piel.</p>
+              <p class="card-text mb-2">S/ 3.00 x kg</p>
+              <div class="mt-auto d-flex justify-content-between align-items-center">
+                <div class="qty-control" data-product-id="pepino">
+                  <button class="qty-decrease">−</button>
+                  <div class="qty-value">1</div>
+                  <button class="qty-increase">+</button>
+                </div>
+                <button class="btn btn-success add-to-cart" data-id="pepino" data-name="Pepino" data-price="3.0">Añadir</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-md-3 product-card">
+          <div class="card shadow-sm h-100">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSc0L_Oy3pB33Lzmqg3cwq2n6oGgD-HhQh50w&s" alt="Papa" class="card-img-top product-img">
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">Papa</h5>
+              <p class="card-text small text-muted">El humilde y versátil tubérculo que ha conquistado el mundo. ¡El mejor amigo de la cocina!</p>
+              <p class="card-text mb-2">S/ 3.00 x kg</p>
+              <div class="mt-auto d-flex justify-content-between align-items-center">
+                <div class="qty-control" data-product-id="papa">
+                  <button class="qty-decrease">−</button>
+                  <div class="qty-value">1</div>
+                  <button class="qty-increase">+</button>
+                </div>
+                <button class="btn btn-success add-to-cart" data-id="papa" data-name="Papa" data-price="3.0">Añadir</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GRANOS -->
+    <section id="granos" class="mb-5">
+      <h2 class="text-success mb-4">🌽 Granos</h2>
+      <div class="row g-4">
+        <div class="col-sm-6 col-md-3 product-card">
+          <div class="card shadow-sm h-100">
+            <img src="https://humanidades.com/wp-content/uploads/2018/10/maiz-2-1-e1581908276964.jpg" alt="Maíz" class="card-img-top product-img">
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">Maíz</h5>
+              <p class="card-text small text-muted">Dulce y versátil, perfecto para sopas y guisos.</p>
+              <p class="card-text mb-2">S/ 2.50 x kg</p>
+              <div class="mt-auto d-flex justify-content-between align-items-center">
+                <div class="qty-control" data-product-id="maiz">
+                  <button class="qty-decrease">−</button>
+                  <div class="qty-value">1</div>
+                  <button class="qty-increase">+</button>
+                </div>
+                <button class="btn btn-success add-to-cart" data-id="maiz" data-name="Maíz" data-price="2.5">Añadir</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-md-3 product-card">
+          <div class="card shadow-sm h-100">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQvpC9fNPQpQxFYZMh3y4S1IJcpcBQ-mdnYBA&s" alt="Trigo" class="card-img-top product-img">
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">Trigo</h5>
+              <p class="card-text small text-muted">Uno de los granos más cultivados y consumidos en el mundo, usado para hacer pan, pasta y muchos otros productos.</p>
+              <p class="card-text mb-2">S/ 6.50 x kg</p>
+              <div class="mt-auto d-flex justify-content-between align-items-center">
+                <div class="qty-control" data-product-id="trigo">
+                  <button class="qty-decrease">−</button>
+                  <div class="qty-value">1</div>
+                  <button class="qty-increase">+</button>
+                </div>
+                <button class="btn btn-success add-to-cart" data-id="trigo" data-name="Trigo" data-price="6.5">Añadir</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-md-3 product-card">
+          <div class="card shadow-sm h-100">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_MxHUFEi4xvMpJKOd1ZNNtwl_KunTyZf9AA&s" alt="Arroz" class="card-img-top product-img">
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">Arroz</h5>
+              <p class="card-text small text-muted">Un alimento básico para más de la mitad de la población mundial, especialmente en Asia. Puede ser integral o blanco.</p>
+              <p class="card-text mb-2">S/ 4.00 x kg</p>
+              <div class="mt-auto d-flex justify-content-between align-items-center">
+                <div class="qty-control" data-product-id="arroz">
+                  <button class="qty-decrease">−</button>
+                  <div class="qty-value">1</div>
+                  <button class="qty-increase">+</button>
+                </div>
+                <button class="btn btn-success add-to-cart" data-id="arroz" data-name="Arroz" data-price="4.0">Añadir</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-md-3 product-card">
+          <div class="card shadow-sm h-100">
+            <img src="https://frutossecosdeperu.com/wp-content/uploads/2023/08/cebada-negra.webp" alt="Cebada" class="card-img-top product-img">
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">Cebada</h5>
+              <p class="card-text small text-muted">Se utiliza para hacer cerveza, whisky, y también en sopas y guisos. Es rica en fibra soluble.</p>
+              <p class="card-text mb-2">S/ 4.00 x kg</p>
+              <div class="mt-auto d-flex justify-content-between align-items-center">
+                <div class="qty-control" data-product-id="cebada">
+                  <button class="qty-decrease">−</button>
+                  <div class="qty-value">1</div>
+                  <button class="qty-increase">+</button>
+                </div>
+                <button class="btn btn-success add-to-cart" data-id="cebada" data-name="Cebada" data-price="4.0">Añadir</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-md-3 product-card">
+          <div class="card shadow-sm h-100">
+            <img src="https://i.blogs.es/fdd250/1366_20001/840_560.jpg" alt="Avena" class="card-img-top product-img">
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">Avena</h5>
+              <p class="card-text small text-muted">Conocida por ser una excelente fuente de fibra, se consume principalmente en el desayuno como hojuelas de avena.</p>
+              <p class="card-text mb-2">S/ 9.50 x kg</p>
+              <div class="mt-auto d-flex justify-content-between align-items-center">
+                <div class="qty-control" data-product-id="avena">
+                  <button class="qty-decrease">−</button>
+                  <div class="qty-value">1</div>
+                  <button class="qty-increase">+</button>
+                </div>
+                <button class="btn btn-success add-to-cart" data-id="avena" data-name="Avena" data-price="9.5">Añadir</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-md-3 product-card">
+          <div class="card shadow-sm h-100">
+            <img src="https://cloudfront-us-east-1.images.arcpublishing.com/infobae/JCFABEGWEVESBGUW2PGY6JHZ3A.jpg" alt="Quinoa" class="card-img-top product-img">
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">Quinoa</h5>
+              <p class="card-text small text-muted">A menudo llamada "super-grano" (aunque técnicamente es un pseudocereal), es valorada por su alto contenido de proteína completa.</p>
+              <p class="card-text mb-2">S/ 12.00 x kg</p>
+              <div class="mt-auto d-flex justify-content-between align-items-center">
+                <div class="qty-control" data-product-id="quinoa">
+                  <button class="qty-decrease">−</button>
+                  <div class="qty-value">1</div>
+                  <button class="qty-increase">+</button>
+                </div>
+                <button class="btn btn-success add-to-cart" data-id="quinoa" data-name="Quinoa" data-price="12.0">Añadir</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-md-3 product-card">
+          <div class="card shadow-sm h-100">
+            <img src="https://www.nutrionio.com/static/images/product/800x400/rye-grain.webp" alt="Centeno" class="card-img-top product-img">
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">Centeno</h5>
+              <p class="card-text small text-muted">Similar al trigo, se usa para hacer pan, especialmente el pan de centeno oscuro.</p>
+              <p class="card-text mb-2">S/ 25.00 x kg</p>
+              <div class="mt-auto d-flex justify-content-between align-items-center">
+                <div class="qty-control" data-product-id="centeno">
+                  <button class="qty-decrease">−</button>
+                  <div class="qty-value">1</div>
+                  <button class="qty-increase">+</button>
+                </div>
+                <button class="btn btn-success add-to-cart" data-id="centeno" data-name="Centeno" data-price="25.0">Añadir</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-md-3 product-card">
+          <div class="card shadow-sm h-100">
+            <img src="https://www.casafe.org/wp-content/uploads/2023/09/img-nota-mijo-2.jpg" alt="Mijo" class="card-img-top product-img">
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">Mijo</h5>
+              <p class="card-text small text-muted">Un grupo de pequeños cereales que son una fuente importante de alimento en África y Asia, y son una alternativa sin gluten.</p>
+              <p class="card-text mb-2">S/ 29.50 x kg</p>
+              <div class="mt-auto d-flex justify-content-between align-items-center">
+                <div class="qty-control" data-product-id="mijo">
+                  <button class="qty-decrease">−</button>
+                  <div class="qty-value">1</div>
+                  <button class="qty-increase">+</button>
+                </div>
+                <button class="btn btn-success add-to-cart" data-id="mijo" data-name="Mijo" data-price="29.5">Añadir</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEGUMBRES -->
+    <section id="legumbres" class="mb-5">
+      <h2 class="text-success mb-4">🥬 Legumbres</h2>
+      <div class="row g-4">
+        <div class="col-sm-6 col-md-3 product-card">
+          <div class="card shadow-sm h-100">
+            <img src="https://cdn.wikifarmer.com/images/detailed/2024/09/15-datos-curiosos-sobre-las-lentejas-una-legumbre-milenaria.jpg" alt="Lentejas" class="card-img-top product-img">
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">Lentejas</h5>
+              <p class="card-text small text-muted">Fuente de proteína vegetal y hierro natural.</p>
+              <p class="card-text mb-2">S/ 3.00 x kg</p>
+              <div class="mt-auto d-flex justify-content-between align-items-center">
+                <div class="qty-control" data-product-id="lentejas">
+                  <button class="qty-decrease">−</button>
+                  <div class="qty-value">1</div>
+                  <button class="qty-increase">+</button>
+                </div>
+                <button class="btn btn-success add-to-cart" data-id="lentejas" data-name="Lentejas" data-price="3.0">Añadir</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-md-3 product-card">
+          <div class="card shadow-sm h-100">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSO_RukV_y_jboHtVSsa8FLc7LK6XhVDyiH-A&s" alt="Garbanzos" class="card-img-top product-img">
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">Garbanzos</h5>
+              <p class="card-text small text-muted">Semilla redonda y de color crema. Base de platos como el hummus y el falafel. Aportan una textura mantecosa y son ricos en fibra.</p>
+              <p class="card-text mb-2">S/ 4.00 x kg</p>
+              <div class="mt-auto d-flex justify-content-between align-items-center">
+                <div class="qty-control" data-product-id="garbanzos">
+                  <button class="qty-decrease">−</button>
+                  <div class="qty-value">1</div>
+                  <button class="qty-increase">+</button>
+                </div>
+                <button class="btn btn-success add-to-cart" data-id="garbanzos" data-name="Garbanzos" data-price="4.0">Añadir</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-md-3 product-card">
+          <div class="card shadow-sm h-100">
+            <img src="https://previews.123rf.com/images/tobi/tobi1709/tobi170900064/85213232-uncooked-small-white-beans-on-cutting-board.jpg" alt="Frijoles" class="card-img-top product-img">
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">Frijoles</h5>
+              <p class="card-text small text-muted">Variedad amplia (negros, pintos, blancos, etc.). Esenciales en la cocina de América, son versátiles y ofrecen mucha proteína y folato.</p>
+              <p class="card-text mb-2">S/ 4.50 x kg</p>
+              <div class="mt-auto d-flex justify-content-between align-items-center">
+                <div class="qty-control" data-product-id="frijoles">
+                  <button class="qty-decrease">−</button>
+                  <div class="qty-value">1</div>
+                  <button class="qty-increase">+</button>
+                </div>
+                <button class="btn btn-success add-to-cart" data-id="frijoles" data-name="Frijoles" data-price="4.50">Añadir</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-md-3 product-card">
+          <div class="card shadow-sm h-100">
+            <img src="https://s3.abcstatics.com/media/bienestar/2020/06/02/guisantes-ficha-kbKF--1248x698@abc.jpg" alt="Guisantes" class="card-img-top product-img">
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">Guisantes</h5>
+              <p class="card-text small text-muted">Pequeñas semillas verdes que a menudo se consumen frescas o congeladas. Son ricos en vitaminas A y K.</p>
+              <p class="card-text mb-2">S/ 4.00 x kg</p>
+              <div class="mt-auto d-flex justify-content-between align-items-center">
+                <div class="qty-control" data-product-id="guisantes">
+                  <button class="qty-decrease">−</button>
+                  <div class="qty-value">1</div>
+                  <button class="qty-increase">+</button>
+                </div>
+                <button class="btn btn-success add-to-cart" data-id="guisantes" data-name="Guisantes" data-price="4.0">Añadir</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-md-3 product-card">
+          <div class="card shadow-sm h-100">
+            <img src="https://www.lavanguardia.com/files/article_main_microformat/uploads/2019/01/29/5e997ea9bc34d.jpeg" alt="Habas" class="card-img-top product-img">
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">Habas</h5>
+              <p class="card-text small text-muted">Semillas grandes que se pueden comer tiernas (frescas) o secas. Tienen un sabor distintivo y son una buena fuente de fibra y manganeso.</p>
+              <p class="card-text mb-2">S/ 6.90 x kg</p>
+              <div class="mt-auto d-flex justify-content-between align-items-center">
+                <div class="qty-control" data-product-id="habas">
+                  <button class="qty-decrease">−</button>
+                  <div class="qty-value">1</div>
+                  <button class="qty-increase">+</button>
+                </div>
+                <button class="btn btn-success add-to-cart" data-id="habas" data-name="Habas" data-price="6.90">Añadir</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-md-3 product-card">
+          <div class="card shadow-sm h-100">
+            <img src="https://www.brfingredients.com/assets/images/posts/ingredientes-de-soja-aplicacoes-na-industria.webp" alt="Soja" class="card-img-top product-img">
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">Soja</h5>
+              <p class="card-text small text-muted">De alto valor proteico. Se utiliza para hacer tofu, tempeh, leche y aceite, siendo fundamental en muchas dietas vegetarianas.</p>
+              <p class="card-text mb-2">S/ 6.50 x kg</p>
+              <div class="mt-auto d-flex justify-content-between align-items-center">
+                <div class="qty-control" data-product-id="soja">
+                  <button class="qty-decrease">−</button>
+                  <div class="qty-value">1</div>
+                  <button class="qty-increase">+</button>
+                </div>
+                <button class="btn btn-success add-to-cart" data-id="soja" data-name="Soja" data-price="6.50">Añadir</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-md-3 product-card">
+          <div class="card shadow-sm h-100">
+            <img src="https://haciendaguzman.com/cdn/shop/articles/HG-Altramuces-propiedades-Blog-800x533_800x800.jpg?v=1675075251" alt="Altramuces" class="card-img-top product-img">
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">Altramuces	</h5>
+              <p class="card-text small text-muted">Semillas amarillas que generalmente se consumen cocidas y en salmuera como aperitivo. Son muy ricos en proteína y fibra.</p>
+              <p class="card-text mb-2">S/ 8.00 x kg</p>
+              <div class="mt-auto d-flex justify-content-between align-items-center">
+                <div class="qty-control" data-product-id="altramuces">
+                  <button class="qty-decrease">−</button>
+                  <div class="qty-value">1</div>
+                  <button class="qty-increase">+</button>
+                </div>
+                <button class="btn btn-success add-to-cart" data-id="altramuces" data-name="Altramuces" data-price="8.00">Añadir</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-md-3 product-card">
+          <div class="card shadow-sm h-100">
+            <img src="https://cdn.wikifarmer.com/images/detailed/2024/09/15-datos-curiosos-sobre-las-lentejas-una-legumbre-milenaria.jpg" alt="Almortas" class="card-img-top product-img">
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">Almortas</h5>
+              <p class="card-text small text-muted">También conocidas como guijas. Se utilizan tradicionalmente para hacer harina y platos como las gachas en España.</p>
+              <p class="card-text mb-2">S/ 10.6 x kg</p>
+              <div class="mt-auto d-flex justify-content-between align-items-center">
+                <div class="qty-control" data-product-id="almortas">
+                  <button class="qty-decrease">−</button>
+                  <div class="qty-value">1</div>
+                  <button class="qty-increase">+</button>
+                </div>
+                <button class="btn btn-success add-to-cart" data-id="almortas" data-name="Almortas" data-price="10.6">Añadir</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUIÉNES SOMOS -->
+    <section id="quienes" class="my-5">
+      <h2 class="text-success mb-3">🌱 Quiénes Somos</h2>
+      <p class="lead">En <strong>EcoMarket</strong> creemos que la buena comida es la base para una vida saludable y feliz. Por eso, nos dedicamos a ofrecerte una selección de productos 100% orgánicos de la más alta calidad, cultivados y cosechados de forma sostenible para que tú y tu familia disfruten de alimentos que nutren el cuerpo y el alma.</p>
+      <p class="lead">Nuestra misión es conectar a las personas con la naturaleza a través de la comida, garantizando que cada fruta, verdura, grano y legumbre que llega a tu mesa esté libre de pesticidas y químicos. Nos enorgullece trabajar directamente con agricultores locales que comparten nuestra pasión por la agricultura responsable, asegurando la frescura, el sabor y la pureza en cada uno de nuestros productos.</p>
+    </section>
+
+    <section id="contacto">
+      <h2 class="text-center" mb-4 text-primary>Contacto</h2>
+      <div class="row justify-content-center">
+        <div class="col-md-8">
+          <p class="text-center lead">Puedes Contactarme a traves de:</p>
+          <ul class="list-group list-group-flush text-center">
+            <li class="list-group-item">✉️Email:
+              <a href="mailto:Eco@Market.com">Eco@Market.com</a>
+            </li>
+            <li class="list-group-item">📞Telefono:
+                <a href="tel:51945848449">945848449</a>
+            </li>
+            <div class="list-group-item">
+                <span>Atencion 24/7</span>
+            </div>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Carrito lateral -->
+  <div id="carrito" aria-hidden="true">
+    <div class="cart-header">
+      <h4>🛒 Tu carrito</h4>
+      <button id="closeCarrito" class="cart-close">✖</button>
+    </div>
+    <ul id="lista-carrito" class="list-group mb-3"></ul>
+    <p class="fw-bold">Total: S/ <span id="total">0.00</span></p>
+    <div class="d-grid gap-2">
+      <button class="btn btn-danger" id="vaciarCarrito">Vaciar carrito</button>
+    </div>
+  </div>
+
+  <footer class="bg-success text-white text-center py-3 mt-5">
+    <p class="mb-0">© 2025 EcoMarket</p>
+  </footer>
+
+  <!-- Modal -->
+  <div class="modal fade" id="confirmModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Gracias por su compra</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <p id="modal-message">Gracias por su compra.</p>
+          <p class="mb-0"><strong>Productos en carrito:</strong> <span id="modal-count">0</span></p>
+          <p><strong>Total a pagar:</strong> S/ <span id="modal-total">0.00</span></p>
+        </div>
+        <div class="modal-footer">
+          <button id="cancelVaciar" type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+          <button id="confirmVaciar" type="button" class="btn btn-danger">Confirmar y vaciar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    const carritoEl = document.getElementById("carrito");
+    const btnCarrito = document.getElementById("btnCarrito");
+    const closeCarritoBtn = document.getElementById("closeCarrito");
+    const listaCarrito = document.getElementById("lista-carrito");
+    const totalEl = document.getElementById("total");
+    const vaciarCarritoBtn = document.getElementById("vaciarCarrito");
+    const badgeCount = document.getElementById("badge-count");
+    const searchBar = document.getElementById("searchBar");
+
+    const confirmModalEl = document.getElementById('confirmModal');
+    const bootstrapModal = new bootstrap.Modal(confirmModalEl);
+    const modalCount = document.getElementById("modal-count");
+    const modalTotal = document.getElementById("modal-total");
+    const confirmVaciarBtn = document.getElementById("confirmVaciar");
+
+    let carritoItems = [];
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const saved = localStorage.getItem("carrito");
+      if (saved) carritoItems = JSON.parse(saved);
+      renderCarrito();
+      setupQtyControls();
+    });
+
+    btnCarrito.addEventListener("click", () => {
+      carritoEl.classList.add("active");
+    });
+
+    closeCarritoBtn.addEventListener("click", () => {
+      carritoEl.classList.remove("active");
+    });
+
+    function setupQtyControls() {
+      document.querySelectorAll('.qty-control').forEach(control => {
+        const dec = control.querySelector('.qty-decrease');
+        const inc = control.querySelector('.qty-increase');
+        const valueEl = control.querySelector('.qty-value');
+
+        dec.addEventListener('click', () => {
+          let v = parseInt(valueEl.textContent, 10) || 0;
+          if (v > 0) v--;
+          valueEl.textContent = v;
+        });
+        inc.addEventListener('click', () => {
+          let v = parseInt(valueEl.textContent, 10) || 0;
+          v++;
+          valueEl.textContent = v;
+        });
+      });
+    }
+
+    document.addEventListener('click', (e) => {
+      if (e.target.matches('.add-to-cart')) {
+        const id = e.target.dataset.id;
+        const name = e.target.dataset.name;
+        const price = parseFloat(e.target.dataset.price);
+        const ctrl = document.querySelector(`.qty-control[data-product-id="${id}"]`);
+        const qty = ctrl ? parseInt(ctrl.querySelector('.qty-value').textContent, 10) || 0 : 1;
+        if (qty <= 0) {
+          alert('Selecciona al menos 1 unidad.');
+          return;
+        }
+        addToCart({ id, name, price, qty });
+      }
+    });
+
+    function addToCart(item) {
+      const found = carritoItems.find(i => i.id === item.id);
+      if (found) {
+        found.qty += item.qty;
+      } else {
+        carritoItems.push({ ...item });
+      }
+      guardarCarrito();
+      renderCarrito();
+    }
+
+    function renderCarrito() {
+      listaCarrito.innerHTML = '';
+      let totalPrice = 0;
+      let totalQty = 0;
+
+      if (carritoItems.length === 0) {
+        listaCarrito.innerHTML = '<li class="list-group-item">El carrito está vacío.</li>';
+      } else {
+        carritoItems.forEach(it => {
+          const itemSubtotal = it.price * it.qty;
+          totalPrice += itemSubtotal;
+          totalQty += it.qty;
+
+          const li = document.createElement('li');
+          li.className = 'list-group-item d-flex justify-content-between align-items-center';
+          li.innerHTML = `
+            <div>
+              <strong>${it.name}</strong><br>
+              <small>S/ ${it.price.toFixed(2)} x ${it.qty} = S/ ${itemSubtotal.toFixed(2)}</small>
+            </div>
+            <button class="btn btn-sm btn-outline-danger remove-item" data-id="${it.id}">✖</button>
+          `;
+          listaCarrito.appendChild(li);
+        });
+      }
+
+      totalEl.textContent = totalPrice.toFixed(2);
+      badgeCount.textContent = totalQty;
+
+      listaCarrito.querySelectorAll('.remove-item').forEach(btn => {
+        btn.addEventListener('click', () => {
+          carritoItems = carritoItems.filter(i => i.id !== btn.dataset.id);
+          guardarCarrito();
+          renderCarrito();
+        });
+      });
+    }
+
+    function guardarCarrito() {
+      localStorage.setItem("carrito", JSON.stringify(carritoItems));
+    }
+
+    vaciarCarritoBtn.addEventListener("click", () => {
+      if (carritoItems.length === 0) {
+        alert("El carrito ya está vacío.");
+        return;
+      }
+      const totalQty = carritoItems.reduce((acc, i) => acc + i.qty, 0);
+      const totalPrice = carritoItems.reduce((acc, i) => acc + i.qty * i.price, 0);
+
+      modalCount.textContent = totalQty;
+      modalTotal.textContent = totalPrice.toFixed(2);
+      bootstrapModal.show();
+    });
+
+    confirmVaciarBtn.addEventListener("click", () => {
+      carritoItems = [];
+      guardarCarrito();
+      renderCarrito();
+      bootstrapModal.hide();
+    });
+
+    searchBar.addEventListener("keyup", () => {
+      const searchTerm = searchBar.value.toLowerCase();
+      document.querySelectorAll(".product-card").forEach(card => {
+        const title = card.querySelector(".card-title").textContent.toLowerCase();
+        card.style.display = title.includes(searchTerm) ? "block" : "none";
+      });
+    });
+  </script>
+</body>
+</html>
